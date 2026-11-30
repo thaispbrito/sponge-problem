@@ -1,8 +1,35 @@
 def sponge_case(sentence):
-    # Write your solution here!
-    pass
+
+    # Helper function for one word
+    def sponge_case_word(word):
+
+        norm_word = []
+        lower_char = False
+
+        for i in range(len(word)):
+
+            if lower_char:
+                norm_word.append(word[i].upper())
+                lower_char = False
+            else:
+                norm_word.append(word[i].lower())
+                lower_char = True
+
+        return "".join(norm_word)
+
+    sentence_split = sentence.split()
+    final_result = []
+
+    for word in sentence_split:
+
+        new_word = sponge_case_word(word)
+        final_result.append(new_word)
 
 
+    return " ".join(final_result)
+
+# Time Complexity: O(n)
+# Space Complexity: O(n)
 
 # Test cases
 assert sponge_case("spongebob") == "sPoNgEbOb"
